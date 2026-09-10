@@ -801,6 +801,31 @@ $ sudo dpkg -i dblatex_0.3.12py3-2_all.deb
 $  sudo apt-get install python3.13-dev
 ```
 
+## II.15. keyring.errors.KeyringLocked: Failed to unlock the collection!
+
+> 一般是用 ssh 連進 ubuntu 操作產生的問題
+
+```bash
+# 先進行測試
+$ python3 -c "import keyring; print(keyring.get_keyring())"
+keyring.backends.chainer.ChainerBackend (priority: 10)
+
+$ pip install --user keyrings.alt
+
+$ mkdir -p ~/.config/python_keyring
+# 如果不要存密碼
+$ vi ~/.config/python_keyring/keyringrc.cfg
+[backend]
+# 如果不要存密碼
+default-keyring=keyring.backends.null.Keyring
+# 如果要存密碼，請改用下面
+#default-keyring=keyrings.alt.file.PlaintextKeyring
+
+# 再測試
+$ python3 -c "import keyring; print(keyring.get_keyring())"
+keyring.backends.null.Keyring (priority: -1)
+```
+
 # III. Glossary
 
 # IV. Tool Usage
