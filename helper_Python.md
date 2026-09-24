@@ -826,6 +826,16 @@ $ python3 -c "import keyring; print(keyring.get_keyring())"
 keyring.backends.null.Keyring (priority: -1)
 ```
 
+```bash
+$ find ~/.config ~/.local/share -type f \( -name '*keyring*' -o -name '*keyring_pass*' \) 2>/dev/null
+
+$ cat ~/.local/share/python_keyring/keyring_pass.cfg
+
+# 清掉原本的 keyring 資料
+$ rm -f ~/.local/share/python_keyring/keyring_pass.cfg
+
+```
+
 # III. Glossary
 
 # IV. Tool Usage
