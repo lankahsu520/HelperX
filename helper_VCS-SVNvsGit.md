@@ -1467,15 +1467,39 @@ git stash clear
 
 ```bash
 $ git filter-branch -f --tree-filter "rm -f helloworld_bak.c"
+# 「空 commit」的 commit 移除
+$ git filter-branch -f --prune-empty --tree-filter "rm -f helloworld_bak.c"
+
+# 確認歷史
+$ git log --oneline --decorate --graph --all
+
+# 清理 main branch
 $ rm .git/refs/original/refs/heads/master
+# or
+$ rm .git/refs/original/refs/heads/main
+
 $ git reflog expire --all --expire=now
 $ git fsck --unreachable
 $ git gc --prune=now
 $ git fsck
+
 $ git push -f
+# or
+$ git push --force-with-lease origin main
 ```
 
-#### E. [Configure Git Server with HTTP on Ubuntu](https://linuxhint.com/git_server_http_ubuntu/)
+#### E. 把變成空的 commit 移除
+
+```bash
+$ git filter-branch -f --prune-empty -- main
+
+# 確認歷史
+$ git log --oneline --graph --decorate main
+
+$ git push --force-with-lease origin main
+```
+
+#### F. [Configure Git Server with HTTP on Ubuntu](https://linuxhint.com/git_server_http_ubuntu/)
 
 # II. Debug
 
