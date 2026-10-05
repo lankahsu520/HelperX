@@ -241,6 +241,8 @@ virtualenv 20.26.0 from /home/lanka/.local/lib/python3.10/site-packages/virtuale
 
 ## 3.4. PEP 668
 
+> 新的系統已經不允許直接用 pip 安裝至系統。
+
 ```bash
 $ pip install --upgrade pip
 error: externally-managed-environment
@@ -307,6 +309,23 @@ $ tree -L 2 ~/.local/state/
 $ pipx uninstall yt-dlp
 ```
 
+#### A. 問題
+
+> 有可能造成 utilsP9 的版本不同
+
+```bash
+utilsP9 venv
+└── utilsP9 1.0
+
+tradeP9 venv
+├── utilsP9 1.0
+└── tradeP9
+
+RPiP9 venv
+├── utilsP9 2.0
+└── RPiP9
+```
+
 # 4. Run helloworld.py
 
 ## 4.1. Run on Virtual Environment
@@ -315,6 +334,8 @@ $ pipx uninstall yt-dlp
 >
 
 ### 4.1.1. Create A Virtual Environment
+
+#### A. virtualenv venv
 
 ```bash
 $ sudo apt install -y python3.10-full
@@ -354,6 +375,13 @@ $ cd /work/bin/python/$PJ_PYTHON_VER; tree -L 2 ./
 
 3 directories, 18 files
 
+```
+
+#### B. python -m venv
+
+```bash
+$ mkdir -p /work/bin/python/$PJ_PYTHON_VER
+$ python -m venv /work/bin/python/$PJ_PYTHON_VER
 ```
 
 ### 4.1.2. Enter Virtual Environment
