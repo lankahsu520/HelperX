@@ -119,6 +119,14 @@
 [1]: http://www.google.com	"Google"
 
 ```
+<div style="page-break-after: always"></div>
+
+## 1.8. 分頁
+
+```
+<div style="page-break-after: always"></div>
+```
+
 # 2. 表格
 
 | ID         | NAME      | Desc |
