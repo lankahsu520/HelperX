@@ -1120,7 +1120,8 @@ grep -rl 'ABC' . | xargs sed -i 's/ABC/123/g'
 grep -rl 'ABC' . | xargs sed -i  's|ABC|123|g'
 # 排除 .svn 目錄
 grep -rl 'ABC' . --exclude-dir=.svn | xargs sed -i  's|ABC|123|g'
-
+# 排除 .git 目錄
+grep -rl 'ABC' . --exclude-dir=.git | xargs sed -i  's|ABC|123|g'
 ```
 
 ```bash
