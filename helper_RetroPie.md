@@ -282,7 +282,9 @@ $ ll ~/RetroPie/roms/nes
 $ ll ~/RetroPie/roms/pcengine
 ```
 
-# 6. emulationstation
+# 6. Showtime
+
+## 6.1. emulationstation
 
 > 這個就是主程式
 
@@ -292,6 +294,57 @@ pi         563  0.0  0.3   7672  2776 tty1     S+   05:27   0:00 /bin/bash /usr/
 pi         568  0.0  0.3   7672  2868 tty1     S+   05:27   0:00 /bin/sh /opt/retropie/supplementary/emulationstation/emulationstation.sh
 pi         571 21.9 21.8 346760 166824 tty1    Sl+  05:27   1:25 /opt/retropie/supplementary/emulationstation/emulationstation
 pi         958  0.0  0.0   7344   564 pts/0    S+   05:34   0:00 grep --color=auto emulationstation
+
+# 從命令列或 SSH 停止
+$ sudo kill $(pidof emulationstation)
+
+# 啟動 GUI
+$ emulationstation
+```
+
+## 6.2. Launch a game through the UI
+
+> 先使用 UI 進入遊戲
+
+```bash
+$ ll /dev/shm/
+total 16
+drwxrwxrwt  2 root root  120 Nov 22 22:46 ./
+drwxr-xr-x 16 root root 3760 Nov 22 22:45 ../
+-rw-r--r--  1 pi   pi     94 Nov 22 22:46 retroarch.cfg
+-rw-r--r--  1 pi   pi      4 Nov 22 22:41 rp-splashscreen.pid
+-rw-r--r--  1 pi   pi    310 Nov 22 22:46 runcommand.info
+-rw-r--r--  1 pi   pi    349 Nov 22 22:46 runcommand.log
+
+$ cat /dev/shm/runcommand.log
+Parameters:
+Executing: /opt/retropie/emulators/retroarch/bin/retroarch -L /opt/retropie/libretrocores/lr-mame2003-plus/mame2003_plus_libretro.so --config /opt/retropie/configs/mame-libretro/retroarch.cfg "/home/pi/RetroPie/roms/mame-libretro/mslug2.zip" --appendconfig /dev/shm/retroarch.cfg'|'"/home/pi/RetroPie/roms/mame-libretro/mslug2.zip.cfg"
+```
+
+## 6.3. Run it and check the logs
+
+> 關閉 emulationstation 後，執行遊戲，方便查看是否欠缺什麼 BIOS 或是版本不支援。
+
+```bash
+$ /opt/retropie/emulators/retroarch/bin/retroarch -L /opt/retropie/libretrocores/lr-mame2016/mamearcade2016_libretro.so --config /opt/retropie/configs/mame-libretro/retroarch.cfg "/home/pi/RetroPie/roms/mame-libretro/mslug3.zip" --verbose --appendconfig /dev/shm/retroarch.cfg
+[INFO] RetroArch 1.19.1 (Git 0832a8d)
+[INFO] === Build =======================================
+[INFO] CPU Model Name: ARMv7 Processor rev 4 (v7l)
+
+[INFO] Capabilities: NEON VFPV3 VFPV4
+[INFO] Version: 1.19.1
+[INFO] Git: 0832a8d
+[INFO] Built: May  6 2026
+[INFO] =================================================
+[INFO] [Input]: Found input driver: "udev".
+[ERROR] Couldn't find any cloud sync driver named ""
+[INFO] Available cloud sync drivers are:
+[INFO]  webdav
+[INFO]  null
+[WARN] Going to default to first cloud sync driver...
+[INFO] [Core]: Loading dynamic libretro core from: "/opt/retropie/libretrocores/lr-mame2016/mamearcade2016_libretro.so"
+[INFO] [Config]: Loading config: "/opt/retropie/configs/mame-libretro/retroarch.cfg".
+[INFO] [Config]: Appending config: "/dev/shm/retroarch.cfg".
 
 ```
 
