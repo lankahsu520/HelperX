@@ -268,7 +268,7 @@
 
 ### 2.1.5. [helper_DBus.md](https://github.com/lankahsu520/HelperX/blob/master/helper_DBus.md) - dbus helper.
 
->本人是用 D-Bus low-level API 來進行對接，主要範例請見 [utilx9](https://github.com/lankahsu520/utilx9)。
+>本人是用 D-Bus low-level API 來進行對接，主要範例請見 [utilsX9](https://github.com/lankahsu520/utilsX9)。
 >
 >這邊要說個小故事，“曾經將相關的 Sample 給了同事後，結果同事能在10幾隻程式裏，用了3種寫法去對接D-Bus，跟我的寫法完全不同，最神奇的事，他一樣用 D-Bus low-level API”。
 >
@@ -305,21 +305,21 @@
 
 ## 2.2. Repository
 
-### 2.2.1. [beeX](https://github.com/lankahsu520/beeX)
+### 2.2.1. [beeX9](https://github.com/lankahsu520/beeX9)
 
-> beeX is an open source message handler that implements the MCTT protocol.
+> beeX9 is an open source message handler that implements the MCTT protocol.
 
-### 2.2.2. [BlueZX](https://github.com/lankahsu520/BlueZX)
+### 2.2.2. [BlueZX9](https://github.com/lankahsu520/BlueZX9)
 
-> BlueZX is based on BlueZ (bluez-5.56). You can create a noninteractive daemon easily.
+> BlueZX9 is based on BlueZ (bluez-5.56). You can create a noninteractive daemon easily.
 
 ### 2.2.3. [CvsCPPmixer](https://github.com/lankahsu520/CvsCPPmixer)
 
 > CvsCPPmixer gives an example how to mix C and C++.
 
-### 2.2.4. [GDBusX](https://github.com/lankahsu520/GDBusX)
+### 2.2.4. [GDBusX9](https://github.com/lankahsu520/GDBusX9)
 
-> gdbusx provides simple GDBus APIs.
+> GDBusX9 provides simple GDBus APIs.
 
 ### 2.2.5. [makeXcmakeXmeson](https://github.com/lankahsu520/makeXcmakeXmeson)
 
@@ -329,15 +329,15 @@
 
 >當編譯系統時，總是會遇到的，如 `make menuconfig`。
 
-### 2.2.7. [pythonX9](https://github.com/lankahsu520/pythonX9)
+### 2.2.7. [utilsP9](https://github.com/lankahsu520/utilsP9)
 
-> pythonX9 provides simple APIs - class, debug api, queue/stack api, multicast server/client, state machine api, sysinfo api.
+> utilsP9 provides simple APIs - class, debug api, queue/stack api, multicast server/client, state machine api, sysinfo api.
 
 ### 2.2.8. [RPiP9](https://github.com/lankahsu520/RPiP9)
 
 > RPiP9 把 Raspberry Pi 上常見的模組搜集而成。
 
-### 2.2.9. [utilx9](https://github.com/lankahsu520/utilx9)
+### 2.2.9. [utilsX9](https://github.com/lankahsu520/utilsX9)
 
 > crontab api, queue api, socket server/client, dbus api, http/SOAP/ONVIF client, json api, led api, multicast server/client, ping api, cpu and proc info, ssh client/tunnel, thread api, tty read/writ…
 

@@ -1567,13 +1567,13 @@ flowchart TD
 > copies a single file to a specified bucket and key
 
 ```bash
-$ aws s3 cp s3://utilx9/demo_000.c ./
-$ aws s3 demo_000.c cp s3://utilx9
+$ aws s3 cp s3://demox9/demo_000.c ./
+$ aws s3 demo_000.c cp s3://demox9
 ```
 
 ```bash
 # to create a folder - demo
-$ aws s3 demo_000.c cp s3://utilx9/demo/demo_000.c
+$ aws s3 demo_000.c cp s3://demox9/demo/demo_000.c
 ```
 
 #### [ls](https://docs.aws.amazon.com/cli/latest/reference/s3/ls.html)
@@ -1582,7 +1582,7 @@ $ aws s3 demo_000.c cp s3://utilx9/demo/demo_000.c
 
 ```bash
 $ aws s3 ls
-$ aws s3 ls s3://utilx9
+$ aws s3 ls s3://demox9
 ```
 
 #### [mb](https://docs.aws.amazon.com/cli/latest/reference/s3/mb.html)
@@ -1614,7 +1614,7 @@ $ aws s3 rb s3://helperx
 >deletes a single s3 object
 
 ```bash
-$ aws s3 rm s3://utilx9/demo_000.c
+$ aws s3 rm s3://demox9/demo_000.c
 ```
 
 #### [sync](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/s3/sync.html)

@@ -583,7 +583,7 @@ $ ls -al aws-doc-sdk-examples/cpp/example_code/s3/*
 $ run_list_buckets
 Found 2 buckets
 HelperX
-utilx9
+demox9
 ```
 
 ## 5.2. [awsX9](https://github.com/lankahsu520/awsX9)
@@ -595,7 +595,7 @@ utilx9
 ```bash
 $ s3sample
  Usage: s3sample <region> <bucket> <object> <local destination path>
-Example: s3sample ap-northeast-1 st-1 utilx9 demo_000.c demo_000.c_local
+Example: s3sample us-west-1 demox9 demo_000.c demo_000.c_local
 
 ```
 

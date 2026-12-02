@@ -16,7 +16,7 @@ int main(int argc, char *argv[])
 {
 	if (argc < 5) {
 		std::cout << " Usage: s3sample <region-endpoint> <bucket> <object> <local destination path>\n"
-							<< "Example: s3sample us-west-1 utilx9 demo_000.c demo_000.c_local" << std::endl;
+							<< "Example: s3sample us-west-1 demox9 demo_000.c demo_000.c_local" << std::endl;
 		return 0;
 	}
 

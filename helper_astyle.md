@@ -35,7 +35,7 @@ Artistic Style Version 3.1
 
 ```bash
 $ astyle demo_123.c
-Formatted  /work/codebase/lankahsu520/utilx9/demo_123.c
+Formatted  /work/codebase/lankahsu520/utilsX9/demo_123.c
 
 $ astyle --style=gnu --indent=tab demo_123.c
 ```

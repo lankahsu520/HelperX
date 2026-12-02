@@ -205,8 +205,8 @@ helloworld: ELF 64-bit LSB shared object, x86-64, version 1 (SYSV), dynamically 
 ><font color="red">編譯 shared library 時，請一定要加上此參數。</font>
 
 ```bash
-Building lib (shared): libutilx9.so
-g++  -shared  -L/work/codebase/lankahsu520/utilx9/install/github_/lib -Wl,-rpath,/work/rootfs/lib -L./ -Wl,-soname,libutilx9.so.2 -o libutilx9.so.2.0.1 chainX_api.o clist_api.o led_api.o proc_table_api.o queuex_api.o multicast_api.o statex_api.o thread_api.o cronx_api.o utilx9.o crc16.o crc32alg.o internet-collect.o  usbX_api.o json_api.o mqtt_api.o lws_api.o curl_api.o rtp_api.o uv_api.o dbusx_api.o
+Building lib (shared): libutilsx9.so
+g++  -shared  -L/work/codebase/lankahsu520/utilsx9/install/github_/lib -Wl,-rpath,/work/rootfs/lib -L./ -Wl,-soname,libutilsx9.so.2 -o libutilsx9.so.2.0.1 chainX_api.o clist_api.o led_api.o proc_table_api.o queuex_api.o multicast_api.o statex_api.o thread_api.o cronx_api.o utilsx9.o crc16.o crc32alg.o internet-collect.o  usbX_api.o json_api.o mqtt_api.o lws_api.o curl_api.o rtp_api.o uv_api.o dbusx_api.o
 /usr/bin/ld: lws_api.o: relocation R_X86_64_PC32 against symbol `dbg_more' can not be used when making a shared object; recompile with -fPIC
 /usr/bin/ld: final link failed: bad value
 collect2: error: ld returned 1 exit status
@@ -309,7 +309,7 @@ $ sudo apt get install gdbserver
 
 ## 5.2. 範例 ./demo_000
 
-> 相關的程式碼 [demo_000.c](https://github.com/lankahsu520/utilx9/blob/main/demo_000.c)
+> 相關的程式碼 [demo_000.c](https://github.com/lankahsu520/utilsx9/blob/main/demo_000.c)
 
 #### A. 進入 gdb
 
@@ -345,7 +345,7 @@ Breakpoint 1 at 0x1240: file demo_000.c, line 144.
 
 ```bash
 (gdb) r
-Starting program: /work/codebase/lankahsu520/utilx9/demo_000
+Starting program: /work/codebase/lankahsu520/utilsx9/demo_000
 [Thread debugging using libthread_db enabled]
 Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
 
@@ -456,7 +456,7 @@ $2 = 2
 (gdb) p argv
 $3 = (char ) 0x7fffffff9178
 (gdb) p argv[0]
-$4 = 0x7fffffffa12d "/work/codebase/lankahsu520/utilx9/demo_000"
+$4 = 0x7fffffffa12d "/work/codebase/lankahsu520/utilsx9/demo_000"
 ```
 
 #### N. (gdb) set xxx=???；修改變數的值
@@ -572,10 +572,10 @@ Type "apropos word" to search for commands related to "word".
 ```bash
 (gdb) target remote 192.168.56.104:4567
 Remote debugging using 192.168.56.104:4567
-Reading /work/codebase/lankahsu520/utilx9/demo_000 from remote target...
+Reading /work/codebase/lankahsu520/utilsx9/demo_000 from remote target...
 warning: File transfers from remote targets can be slow. Use "set sysroot" to access files locally instead.
-Reading /work/codebase/lankahsu520/utilx9/demo_000 from remote target...
-Reading symbols from target:/work/codebase/lankahsu520/utilx9/demo_000...
+Reading /work/codebase/lankahsu520/utilsx9/demo_000 from remote target...
+Reading symbols from target:/work/codebase/lankahsu520/utilsx9/demo_000...
 Reading /lib64/ld-linux-x86-64.so.2 from remote target...
 Reading /lib64/ld-linux-x86-64.so.2 from remote target...
 Reading symbols from target:/lib64/ld-linux-x86-64.so.2...

@@ -40,7 +40,7 @@ flowchart LR
 
 ## 1.2. wsdiscovery_123
 
-> 這是本人的作品，請至 [lankahsu520](https://github.com/lankahsu520)/**[utilx9](https://github.com/lankahsu520/utilx9)**
+> 這是本人的作品，請至 [lankahsu520](https://github.com/lankahsu520)/**[utilsX9](https://github.com/lankahsu520/utilsX9)**
 
 ```bash
 $ ./wsdiscovery_123 -d 4
@@ -124,7 +124,7 @@ flowchart LR
 
 ## 3.2. onvif_client_123
 
-> 這是本人的作品，請至 [lankahsu520](https://github.com/lankahsu520)/**[utilx9](https://github.com/lankahsu520/utilx9)**
+> 這是本人的作品，請至 [lankahsu520](https://github.com/lankahsu520)/**[utilsX9](https://github.com/lankahsu520/utilsX9)**
 
 ```bash
 $ ./onvif_client_123 --help
@@ -223,10 +223,10 @@ $ ./onvif_client_123 -d3 -i 192.168.50.21 -p 80 -u admin -s admin -e "/onvif/dev
 
 > 假設我們用 wsdiscovery 找到相對應的 camera IP 時，我們也可以用 cURL 進行操作
 
-#### A. Download [utilx9](https://github.com/lankahsu520/utilx9)
+#### A. Download [utilsX9](https://github.com/lankahsu520/utilsX9)
 
 ```bash
-$ git clone https://github.com/lankahsu520/utilx9.git
+$ git clone https://github.com/lankahsu520/utilsX9.git
 ```
 
 #### B. update onvif_client.sh

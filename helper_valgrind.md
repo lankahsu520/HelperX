@@ -73,7 +73,7 @@ valgrind-3.15.0
 
 ## 3.1. Exmaples
 
-#### A. [demo_valgrind.c](https://github.com/lankahsu520/utilx9/blob/main/demo_valgrind.c)
+#### A. [demo_valgrind.c](https://github.com/lankahsu520/utilsX9/blob/main/demo_valgrind.c)
 
 ```bash
 $ valgrind \
@@ -148,7 +148,7 @@ $ valgrind \
 
 ```
 
-#### B. [uv_000.c](https://github.com/lankahsu520/utilx9/blob/main/uv_000.c)
+#### B. [uv_000.c](https://github.com/lankahsu520/utilsX9/blob/main/uv_000.c)
 
 ```bash
 $ valgrind \

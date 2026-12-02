@@ -499,7 +499,7 @@ $ svn cp helloworld.c helloworld_cp.c
 #### git ls-remote
 
 ```bash
-$ git ls-remote https://github.com/lankahsu520/utilx9.git
+$ git ls-remote https://github.com/lankahsu520/utilsX9.git
 ```
 
 # 4. Show difference, log
@@ -1098,7 +1098,7 @@ flowchart LR
 	subgraph svn
 			svn_xbox[trunk/xbox]
 			svn_beex[trunk/beex]
-			svn_utilx9[trunk/utilx9]
+			svn_utilsx9[trunk/utilsX9]
 	end
 
 	subgraph svnnew-include
@@ -1108,7 +1108,7 @@ flowchart LR
 	svn --> |include-trunk/xbox|svnnew-include
 	subgraph svnnew-exclude
 			svnnew_beex[trunk/beex]
-			svnnew_utilx9[trunk/utilx9]
+			svnnew_utilsx9[trunk/utilsX9]
 	end
 
 	svn --> |exclude-trunk/xbox|svnnew-exclude
@@ -1186,7 +1186,7 @@ flowchart LR
 	subgraph svn
 			svn_xbox[trunk/xbox]
 			svn_beex[trunk/beex]
-			svn_utilx9[trunk/utilx9]
+			svn_utilsx9[trunk/utilsX9]
 	end
 
 	subgraph svnnew-include
@@ -1217,12 +1217,12 @@ flowchart LR
 	subgraph svn
 			svn_xbox[trunk/xbox]
 			svn_beex[trunk/beex]
-			svn_utilx9[trunk/utilx9]
+			svn_utilsx9[trunk/utilsX9]
 	end
 
 	subgraph svnnew-exclude
 			svnnew_beex[trunk/beex]
-			svnnew_utilx9[trunk/utilx9]
+			svnnew_utilsx9[trunk/utilsX9]
 	end
 
 	svn --> |exclude-trunk/xbox|svnnew-exclude
@@ -1248,7 +1248,7 @@ flowchart LR
 	subgraph svnnew-include-new
 			svn_xbox[trunk/xbox]
 			svn_beex[trunk/beex]
-			svn_utilx9[trunk/utilx9]
+			svn_utilsx9[trunk/utilsX9]
 	end
 
 	subgraph svnnew-include
@@ -1257,7 +1257,7 @@ flowchart LR
 
 	subgraph svnnew-exclude
 			svnnew_beex[trunk/beex]
-			svnnew_utilx9[trunk/utilx9]
+			svnnew_utilsx9[trunk/utilsX9]
 	end
 
 	svnnew-include --> svnnew-include-new
@@ -1407,15 +1407,15 @@ submodule.qrcode.path examples/common/QRCode/repo
 #### B. Add submodule
 
 ```bash
-$ git submodule add https://github.com/lankahsu520/utilx9 Submodules/utilx9
-$ git submodule add https://github.com/lankahsu520/utilx9 utilx9
+$ git submodule add https://github.com/lankahsu520/utilsX9 Submodules/utilsX9
+$ git submodule add https://github.com/lankahsu520/utilsX9 utilsX9
 $ git commit
 ```
 
 #### C. Remove submodule
 
 ```bash
-$ git rm utilx9
+$ git rm utilsX9
 $ git commit
 ```
 
