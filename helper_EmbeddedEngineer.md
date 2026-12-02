@@ -428,7 +428,7 @@ save to file, load from file
 
 # 13. DBUS 操作 client/server (write in C)
 
-> 請使用此 [utilX9](https://github.com/lankahsu520/utilsX9) 寫出程式碼
+> 請使用此 [utilsX9](https://github.com/lankahsu520/utilsX9) 寫出程式碼
 >
 > git clone https://github.com/lankahsu520/utilsX9.git
 
