@@ -1125,18 +1125,24 @@ grep -rl 'ABC' . --exclude-dir=.git | xargs sed -i  's|ABC|123|g'
 ```
 
 ```bash
-function grep-ex()
+function grep-helper()
 {
 	HINT="Usage: ${FUNCNAME[0]} <string>"
-	STRING1=$1
+	STRING1="$*"
 
 	if [ ! -z "${STRING1}" ]; then
-		DO_COMMAND="(grep --exclude-dir='.svn' --exclude-dir='.git' -nrs '${STRING1}')"
-		eval-it "$DO_COMMAND"
+		for ITEM in ${STRING1}; do
+		(
+			DO_COMMAND="(grep --exclude-dir='.svn' --exclude-dir='.git' -nrs '${ITEM}' *)"
+			eval-it "$DO_COMMAND"
+		)
+		done
 	else
 		echo $HINT
 	fi
 }
+
+alias gr123="grep-helper"
 
 function grep-include()
 {
@@ -1151,12 +1157,47 @@ function grep-include()
 		echo $HINT
 	fi
 }
+
+function grep-replace()
+{
+	HINT="Usage: ${FUNCNAME[0]} <OLD> <NEW>"
+	OLD1=$1
+	NEW2=$2
+
+	if [ ! -z "${OLD1}" ] && [ ! -z "${NEW2}" ]; then
+		DO_COMMAND="(grep --exclude-dir='.svn' --exclude-dir='.git' -nrs ${OLD1} | xargs sed -i 's|${OLD1}|${NEW2}|g')"
+		eval-it "$DO_COMMAND"
+	else
+		echo $HINT
+	fi
+}
+
+alias grsed="grep-replace"
+
+function grHelp()
+{
+	HINT="grep-include '*.md' grep-inc"; echo $HINT
+	HINT="gr123 utilsX9 utilX9"; echo $HINT
+	HINT="grsed utilsX9 utilX9"; echo $HINT
+}
 ```
 
 ```bash
-$ grep-include '*.md' grep-inc
-[(grep --exclude-dir='.svn' --exclude-dir='.git' -nrs --include="*.md" 'grep-inc')]
-helper_linux.md:748:function grep-include()
+# 從 *.md 中尋找含有 utilsX9
+$ grep-include '*.md' utilsX9
+[(grep --exclude-dir='.svn' --exclude-dir='.git' -nrs --include=*.md 'utilsX9')]
+helper_linux.md:1180:   HINT="gr123 utilsX9 utilX9"; echo $HINT
+helper_linux.md:1181:   HINT="grsed utilsX9 utilX9"; echo $HINT
+
+# 分別尋找 utilsX9, utilX9
+$ gr123 utilsX9 utilX9
+[(grep --exclude-dir='.svn' --exclude-dir='.git' -nrs 'utilsX9' *)]
+...
+[(grep --exclude-dir='.svn' --exclude-dir='.git' -nrs 'utilX9' *)]
+...
+
+# replace utilsX9 with utilX9
+$ grsed utilX9 utilsX9
 ```
 
 #### trim
