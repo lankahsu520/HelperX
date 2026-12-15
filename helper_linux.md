@@ -2402,8 +2402,6 @@ nano
 
 > 請參考 [helper_vi.md](https://github.com/lankahsu520/HelperX/blob/master/helper_vi.md) - vi/vim helper.
 
-> [~/.vimrc](https://github.com/lankahsu520/HelperX/blob/master/linux/.vimrc)
-
 ```bash
 vi 123
 vim 123
