@@ -74,6 +74,90 @@
 >
 > PS4 Controller  端，`PS4 SHARE + PS (HOLD ? seconds)` 直到 LED 快閃
 
+![](https://retropie.org.uk/docs/images/controllers/YgFJL00.jpg)
+
+##### D.1. Battery Level
+
+> 查詢電量
+
+```bash
+# 最簡單的方式
+ $ cat /sys/class/power_supply/*/capacity
+100
+100
+```
+
+```bash
+# 需要安裝 upower
+$ sudo apt-get install upower
+$ upower -e
+/org/freedesktop/UPower/devices/gaming_input_sony_controller_battery_95oc7o27oceo51o0e
+/org/freedesktop/UPower/devices/gaming_input_sony_controller_battery_a0o5ao5cob4od5o69
+/org/freedesktop/UPower/devices/DisplayDevice
+
+$ upower -i /org/freedesktop/UPower/devices/gaming_input_sony_controller_battery_95oc7o27oceo51o0e
+  native-path:          sony_controller_battery_95:c7:27:ce:51:0e
+  model:                Wireless Controller
+  serial:               95:c7:27:ce:51:0e
+  power supply:         no
+  updated:              Fri 11 Dec 2026 01:55:30 GMT (41 seconds ago)
+  has history:          yes
+  has statistics:       yes
+  gaming-input
+    rechargeable:        yes
+    warning-level:       none
+    percentage:          100%
+    icon-name:          'battery-full-charged-symbolic'
+  History (charge):
+    1796954130  100.000 fully-charged
+
+$ upower -i /org/freedesktop/UPower/devices/gaming_input_sony_controller_battery_a0o5ao5cob4od5o69
+  native-path:          sony_controller_battery_a0:5a:5c:b4:d5:69
+  model:                Wireless Controller
+  serial:               a0:5a:5c:b4:d5:69
+  power supply:         no
+  updated:              Fri 11 Dec 2026 01:54:30 GMT (108 seconds ago)
+  has history:          yes
+  has statistics:       yes
+  gaming-input
+    rechargeable:        yes
+    warning-level:       none
+    percentage:          100%
+    icon-name:          'battery-full-charged-symbolic'
+```
+
+```bash
+#$ vi /opt/retropie/configs/all/emulationstation/es_settings.cfg
+# 建立一個程式群組 PowerShell，提供 UI 選擇
+$ sudo vi /etc/emulationstation/es_systems.cfg
+  <system>
+    <name>PowerShell</name>
+    <fullname>PowerShell</fullname>
+    <path>~/RetroPie/roms/powershell</path>
+    <extension>.sh .SH</extension>
+    <command>bash %ROM%</command>
+    <platform>linux</platform>
+    <theme>PowerShell</theme>
+  </system>
+
+# 建立相對應的存放目錄
+$ mkdir -p ~/RetroPie/roms/powershell
+
+# 新增 shellscript*1
+# 此專門查詢 DS4 的電量
+$ vi ~/RetroPie/roms/battery/DS4Battery.sh
+#!/bin/bash
+clear
+echo PS4 Dual-Shock Battery Level:
+cat /sys/class/power_supply/*/capacity
+
+echo "Wait for 5 seconds ..."
+sleep 5
+#read -p "Press Enter to continue"
+
+# 記得重新啟動 UI
+```
+
 # 4. Configuration
 
 ## 4.1. raspi-config
@@ -304,7 +388,9 @@ $ emulationstation
 
 ## 6.2. Launch a game through the UI
 
-> 先使用 UI 進入遊戲
+> 先使用 UI 進入遊戲，選擇有 "Launch with verbose logging"
+
+![](https://retropie.org.uk/docs/images/runcommand/runcommand-menu.png)
 
 ```bash
 $ ll /dev/shm/
@@ -316,6 +402,7 @@ drwxr-xr-x 16 root root 3760 Nov 22 22:45 ../
 -rw-r--r--  1 pi   pi    310 Nov 22 22:46 runcommand.info
 -rw-r--r--  1 pi   pi    349 Nov 22 22:46 runcommand.log
 
+# 查看 log，就可以得知啟動的命令是什麼
 $ cat /dev/shm/runcommand.log
 Parameters:
 Executing: /opt/retropie/emulators/retroarch/bin/retroarch -L /opt/retropie/libretrocores/lr-mame2003-plus/mame2003_plus_libretro.so --config /opt/retropie/configs/mame-libretro/retroarch.cfg "/home/pi/RetroPie/roms/mame-libretro/mslug2.zip" --appendconfig /dev/shm/retroarch.cfg'|'"/home/pi/RetroPie/roms/mame-libretro/mslug2.zip.cfg"
@@ -323,7 +410,7 @@ Executing: /opt/retropie/emulators/retroarch/bin/retroarch -L /opt/retropie/libr
 
 ## 6.3. Run it and check the logs
 
-> 關閉 emulationstation 後，執行遊戲，方便查看是否欠缺什麼 BIOS 或是版本不支援。
+> 使用 UI 執行遊戲，無法得知相關的問題；於是先關閉 emulationstation 然後用上章得到的命令來執行遊戲，方便查看是否欠缺什麼 BIOS 或是版本不支援。
 
 ```bash
 $ /opt/retropie/emulators/retroarch/bin/retroarch -L /opt/retropie/libretrocores/lr-mame2016/mamearcade2016_libretro.so --config /opt/retropie/configs/mame-libretro/retroarch.cfg "/home/pi/RetroPie/roms/mame-libretro/mslug3.zip" --verbose --appendconfig /dev/shm/retroarch.cfg
