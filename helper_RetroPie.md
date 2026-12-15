@@ -56,19 +56,19 @@
 
 > 詳細說明請見 [RetroArch Controller Configuration](https://retropie.org.uk/docs/RetroArch-Configuration/)
 
-#### A. SNES Controller
+### 3.1.1. SNES Controller
 
 ![](https://cloud.githubusercontent.com/assets/10035308/22185414/f129dc28-e099-11e6-8524-93facf275eda.png)
 
-#### B. XBox 360 Controller
+### 3.1.2. XBox 360 Controller
 
 ![](https://cloud.githubusercontent.com/assets/10035308/22185415/f12ff342-e099-11e6-8adb-d18e9c638e94.png)
 
-#### C. PS3 Controller
+### 3.1.3. PS3 Controller
 
 ![](https://cloud.githubusercontent.com/assets/10035308/22185413/f10f27de-e099-11e6-97a4-ecbbc82c9e46.png)
 
-#### D. PS4 Controller
+### 3.1.4. PS4 Controller
 
 > 因為 PS4 使用 Bluetooth 連結，所以要先進行 Bluetooth 配對。
 >
@@ -76,7 +76,7 @@
 
 ![](https://retropie.org.uk/docs/images/controllers/YgFJL00.jpg)
 
-##### D.1. Battery Level
+#### A. Battery Level
 
 > 查詢電量
 
@@ -127,25 +127,9 @@ $ upower -i /org/freedesktop/UPower/devices/gaming_input_sony_controller_battery
 ```
 
 ```bash
-#$ vi /opt/retropie/configs/all/emulationstation/es_settings.cfg
-# 建立一個程式群組 PowerShell，提供 UI 選擇
-$ sudo vi /etc/emulationstation/es_systems.cfg
-  <system>
-    <name>PowerShell</name>
-    <fullname>PowerShell</fullname>
-    <path>~/RetroPie/roms/powershell</path>
-    <extension>.sh .SH</extension>
-    <command>bash %ROM%</command>
-    <platform>linux</platform>
-    <theme>PowerShell</theme>
-  </system>
-
-# 建立相對應的存放目錄
-$ mkdir -p ~/RetroPie/roms/powershell
-
 # 新增 shellscript*1
 # 此專門查詢 DS4 的電量
-$ vi ~/RetroPie/roms/battery/DS4Battery.sh
+$ vi ~/RetroPie/retropiemenu/DS4Battery.sh
 #!/bin/bash
 clear
 echo PS4 Dual-Shock Battery Level:
@@ -153,9 +137,10 @@ cat /sys/class/power_supply/*/capacity
 
 echo "Wait for 5 seconds ..."
 sleep 5
+clear
 #read -p "Press Enter to continue"
 
-# 記得重新啟動 UI
+# 之後在 Retropie Menu 中就會多出一個 DS4Battery 選項
 ```
 
 # 4. Configuration
@@ -332,6 +317,7 @@ video_scale_integer_overscale = "false"
 > 至從手機流行後，1990 年後出生的不一定連紅白機是什麼都不知道，或是大型機台也沒見過。以前的遊戲都有一個故事做支撐，雖然沒有華麗的效果，但是玩起來有如角色，比較有成就感。說起來真的是時代的眼淚。
 
 ```bash
+# /home/pi/RetroPie
 $ tree -L 1 ~/RetroPie/
 /home/pi/RetroPie/
 ├── BIOS
@@ -433,6 +419,52 @@ $ /opt/retropie/emulators/retroarch/bin/retroarch -L /opt/retropie/libretrocores
 [INFO] [Config]: Loading config: "/opt/retropie/configs/mame-libretro/retroarch.cfg".
 [INFO] [Config]: Appending config: "/dev/shm/retroarch.cfg".
 
+```
+
+## 6.4. Append A Game Group
+
+> 這邊建立一個 PowerShell，然後放入 3.1.4. PS4 Controller 的 DS4Battery.sh
+
+### 6.4.1. Update Main Menu
+
+```bash
+#$ vi /opt/retropie/configs/all/emulationstation/es_settings.cfg
+# 建立一個程式群組 PowerShell，提供 UI 選擇
+$ sudo vi /etc/emulationstation/es_systems.cfg
+  <system>
+    <name>powershell</name>
+    <fullname>PowerShell</fullname>
+    <path>~/RetroPie/roms/powershell</path>
+    <extension>.sh .SH</extension>
+    <command>bash %ROM%</command>
+    <platform>linux</platform>
+    <theme>powershell</theme>
+  </system>
+
+# 建立相對應的存放目錄
+$ mkdir -p ~/RetroPie/roms/powershell
+$ cp ~/RetroPie/retropiemenu/DS4Battery.sh ~/RetroPie/roms/powershell
+
+# 記得重新啟動 UI
+```
+
+### 6.4.2. Update theme
+
+> 因為個人使用 scv720
+
+```bash
+$ cd /etc/emulationstation/themes/scv720
+# 複製 retropie 來用
+$ sudo cp -avr retropie powershell
+$ cd /etc/emulationstation/themes/scv720/powershell
+$ tree ./
+./
+├── _inc
+│   ├── system_bg.png
+│   └── system.svg
+└── theme.xml
+
+1 directory, 3 files
 ```
 
 # Appendix
