@@ -126,23 +126,6 @@ $ upower -i /org/freedesktop/UPower/devices/gaming_input_sony_controller_battery
     icon-name:          'battery-full-charged-symbolic'
 ```
 
-```bash
-# 新增 shellscript*1
-# 此專門查詢 DS4 的電量
-$ vi ~/RetroPie/retropiemenu/DS4Battery.sh
-#!/bin/bash
-clear
-echo PS4 Dual-Shock Battery Level:
-cat /sys/class/power_supply/*/capacity
-
-echo "Wait for 5 seconds ..."
-sleep 5
-clear
-#read -p "Press Enter to continue"
-
-# 之後在 Retropie Menu 中就會多出一個 DS4Battery 選項
-```
-
 # 4. Configuration
 
 ## 4.1. raspi-config
@@ -421,11 +404,15 @@ $ /opt/retropie/emulators/retroarch/bin/retroarch -L /opt/retropie/libretrocores
 
 ```
 
-## 6.4. Append A Game Group
+# 7. Game Groups
 
-> 這邊建立一個 PowerShell，然後放入 3.1.4. PS4 Controller 的 DS4Battery.sh
+## 7.1. PowerShell
 
-### 6.4.1. Update Main Menu
+### 7.1.1. Append PowerShell
+
+> 這邊建立一個 PowerShell
+
+#### A. Update Main Menu - es_systems.cfg
 
 ```bash
 #$ vi /opt/retropie/configs/all/emulationstation/es_settings.cfg
@@ -443,14 +430,30 @@ $ sudo vi /etc/emulationstation/es_systems.cfg
 
 # 建立相對應的存放目錄
 $ mkdir -p ~/RetroPie/roms/powershell
-$ cp ~/RetroPie/retropiemenu/DS4Battery.sh ~/RetroPie/roms/powershell
-
-# 記得重新啟動 UI
+#$ cp ~/RetroPie/retropiemenu/DS4Battery.sh ~/RetroPie/roms/powershell
 ```
 
-### 6.4.2. Update theme
+#### B. Append A Shellscript - DS4Battery.sh
 
-> 因為個人使用 scv720
+```bash
+# 新增 shellscript*1
+# 此專門查詢 DS4 的電量
+$ vi ~/RetroPie/roms/powershell/DS4Battery.sh
+#!/bin/bash
+clear
+echo PS4 Dual-Shock Battery Level:
+cat /sys/class/power_supply/*/capacity
+
+echo "ress any key to exit (5 seconds timeout)..."
+read -t 5 -n 1 key
+clear
+
+# 之後在 PowerShell 中就會多出一個 DS4Battery 選項
+```
+
+#### C. Update theme - scv720
+
+> 因為個人使用 scv720，如果有合適的圖檔可以進行更換
 
 ```bash
 $ cd /etc/emulationstation/themes/scv720
@@ -465,6 +468,81 @@ $ tree ./
 └── theme.xml
 
 1 directory, 3 files
+```
+
+#### D. Restart EmulationStation
+
+> 記得重新啟動 UI
+
+## 7.2. RetroPie
+
+### 7.2.1. Check Flows
+
+#### A. Check Main Menu - es_systems.cfg
+
+```bash
+$ sudo vi /etc/emulationstation/es_systems.cfg
+...
+  <system>
+    <name>retropie</name>
+    <fullname>RetroPie</fullname>
+    <path>/home/pi/RetroPie/retropiemenu</path>
+    <extension>.rp .sh</extension>
+    <command>sudo /home/pi/RetroPie-Setup/retropie_packages.sh retropiemenu launch %ROM% </command>
+    <platform/>
+    <theme>retropie</theme>
+  </system>
+```
+
+#### B. retropiemenu
+
+```bash
+$ tree -L 1 ~/RetroPie/retropiemenu
+/home/pi/RetroPie/retropiemenu
+├── audiosettings.rp
+├── bluetooth.rp
+├── configedit.rp
+├── esthemes.rp
+├── filemanager.rp
+├── icons
+├── raspiconfig.rp
+├── retroarch.rp
+├── retronetplay.rp
+├── rpsetup.rp
+├── runcommand.rp
+├── showip.rp
+├── splashscreen.rp
+└── wifi.rp
+
+1 directory, 13 files
+```
+
+#### C. retropiemenu.sh
+
+> 這邊找個範例 showip.rp
+
+```shell
+$ cat ~/RetroPie-Setup/scriptmodules/supplementary/retropiemenu.sh
+...
+        showip.rp)
+            local ip="$(getIPAddress)"
+            printMsgs "dialog" "Your IP is: ${ip:-(unknown)}\n\nOutput of 'ip addr show':\n\n$(ip addr show)"
+            ;;
+```
+
+#### D. helpers.sh
+
+> 這裏有 printMsgs
+
+```bash
+$ cat ~/RetroPie-Setup/scriptmodules/helpers.sh
+....
+## @fn printMsgs()
+## @param type style of display to use - dialog, console or heading
+## @param message string or array of messages to display
+## @brief Prints messages in a variety of ways.
+function printMsgs() {
+...
 ```
 
 # Appendix
